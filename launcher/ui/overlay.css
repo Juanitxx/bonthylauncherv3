@@ -1,0 +1,6 @@
+html,body{margin:0;background:transparent;overflow:hidden;font:13px 'Segoe UI',system-ui,sans-serif;color:#fff;user-select:none}
+#card{display:flex;align-items:center;gap:12px;margin:6px;padding:10px 14px 10px 10px;background:rgba(18,19,24,.94);border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+img{width:44px;height:44px;border-radius:11px}.txt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+b{font-size:14px}#sub{color:#9aa1b5;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:10px;height:10px;border-radius:50%;background:#2fd072;box-shadow:0 0 10px #2fd072;animation:p 1.6s infinite}@keyframes p{50%{opacity:.35}}

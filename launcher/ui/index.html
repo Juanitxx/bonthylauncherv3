@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.modrinth.com https://minotar.net; media-src 'self'; style-src 'self'; script-src 'self'">
+<title>Bonth Launcher</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="bgfx"></canvas>
+
+<header id="top">
+  <div class="brand drag"><img src="logo.png" alt=""><b>Bonth Launcher</b><span id="appVer" class="muted"></span></div>
+  <div class="grow drag"></div>
+  <button id="musicBtn" class="ibtn" title="Música"></button>
+  <div id="account"><button id="acctBtn" class="chip"></button><div id="acctMenu" class="pop" hidden></div></div>
+  <div class="winctl"><button data-win="min" title="Minimizar"></button><button data-win="max" title="Maximizar"></button><button data-win="close" class="close" title="Cerrar"></button></div>
+</header>
+
+<aside id="rail"></aside>
+
+<main>
+  <section id="launchpad" class="page on">
+    <div class="cols">
+      <div class="colMain">
+        <h2 id="greet" class="greet"></h2>
+        <div class="hero">
+          <div class="heroText"><span class="tag">BONTH LAUNCHER</span><h1>Juega a tu manera</h1><p class="muted" id="heroSub"></p></div>
+          <div class="launchRow">
+            <button id="play" class="launch"><b>JUGAR</b><small id="playSub"></small></button>
+            <button id="changeVersion" class="soft">Cambiar versión</button>
+          </div>
+        </div>
+        <div class="sectionHead"><h3>Novedades</h3><button id="newsAdd" class="soft">+ Añadir</button></div>
+        <div id="newsGrid" class="newsGrid"></div>
+      </div>
+      <aside class="colSide"><div id="friendsSide" class="panel"></div></aside>
+    </div>
+  </section>
+
+  <section id="versions" class="page">
+    <div class="verMain">
+      <div class="verBar">
+        <input id="verSearch" placeholder="Buscar versiones...">
+        <div id="loaderFilter" class="chips"></div>
+        <button id="newProfile" class="soft">+ Nuevo perfil</button>
+      </div>
+      <div id="verGrid" class="verGrid"></div>
+    </div>
+    <aside class="verSide panel">
+      <div id="verCover" class="cover"></div>
+      <h3 id="verName"></h3>
+      <p id="verInfo" class="muted"></p>
+      <div class="kv"><span>Versión</span><b id="verSel"></b></div>
+      <div class="kv"><span>Loader</span><div id="loaders" class="chips"></div></div>
+      <div id="forgeExtra" class="chips" hidden></div>
+      <div id="profilesBox"><h4>Perfiles guardados</h4><div id="profiles" class="list"></div></div>
+      <button id="verPlay" class="launch small"><b>JUGAR</b></button>
+    </aside>
+  </section>
+
+  <section id="mods" class="page">
+    <div class="pageHead"><div><h2>Mods</h2><p class="muted" id="modsFor"></p></div>
+      <div class="chips"><button id="tabInstalled" class="chipBtn on">Instalados</button><button id="tabExplore" class="chipBtn">Explorar</button></div></div>
+    <div class="row"><input id="query" placeholder="Buscar en Modrinth..."><button id="search" class="primary">Buscar</button><button id="add" class="soft">Añadir .jar</button><button id="folder" class="soft">Abrir carpeta</button></div>
+    <div id="modList" class="modList"></div>
+  </section>
+
+  <section id="cosmetics" class="page">
+    <div class="pageHead"><div><h2>Cosméticos</h2><p class="muted">Siempre disponibles, sin cuenta. Equipa, mira cómo te quedan y sube los tuyos (.bbmodel de Blockbench). Los dibuja el Bonth Mod dentro del juego (sin Figura ni otros mods).</p></div></div>
+    <div id="unlocked" class="split">
+      <div class="panel viewerPanel"><canvas id="cosCanvas" width="360" height="460"></canvas>
+        <div class="row center"><button id="cosSpin" class="soft">⟳ Girar</button><button id="cosClear" class="soft">Quitar todo</button></div></div>
+      <div class="splitMain">
+        <div id="slots" class="chips"></div>
+        <div class="row"><button id="upload" class="soft">+ Subir modelo (.bbmodel)</button><button id="unequip" class="soft">Quitar de esta categoría</button><button id="cosFolder" class="soft">Abrir carpeta</button></div>
+        <div id="items" class="itemGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="emotes" class="page">
+    <div class="pageHead"><div><h2>Emotes</h2><p class="muted">Elige hasta 8 para tu rueda de emotes (tecla B dentro del juego). Los reproduce el Bonth Mod.</p></div>
+      <div class="row"><button id="importEmote" class="soft">+ Importar emote (.json)</button><span class="badge" id="wheelCount"></span></div></div>
+    <div class="split">
+      <div class="panel viewerPanel"><canvas id="emoCanvas" width="360" height="460"></canvas><div id="emoName" class="center muted">Elige un emote</div></div>
+      <div class="splitMain"><div id="emoGrid" class="itemGrid"></div></div>
+    </div>
+  </section>
+
+  <section id="friends" class="page">
+    <div class="pageHead"><div><h2>Amigos</h2><p class="muted">Amigos de Bonth Launcher.</p></div></div>
+    <div id="friendsPage" class="panel"></div>
+  </section>
+
+  <section id="settings" class="page">
+    <div class="pageHead"><h2>Ajustes</h2></div>
+    <div class="split settingsSplit">
+      <nav id="setTabs" class="setTabs"></nav>
+      <div id="setBody" class="setBody"></div>
+    </div>
+  </section>
+</main>
+
+<div id="loading" class="loading" hidden>
+  <div class="loadBox">
+    <img src="logo.png" alt="" class="loadLogo">
+    <h2>Iniciando Bonth Launcher</h2>
+    <div class="bar"><i id="loadBar"></i></div>
+    <p id="loadLabel" class="muted">Preparando...</p>
+    <button id="loadHide" class="soft">Ocultar</button>
+  </div>
+</div>
+
+<dialog id="newsBox"><h3>Añadir novedad / banner</h3>
+  <input id="nTitle" placeholder="Título" maxlength="80"><input id="nText" placeholder="Texto corto (opcional)" maxlength="160"><input id="nLink" placeholder="Enlace https:// (opcional)">
+  <div class="row"><button id="nImage" class="soft">Elegir imagen</button><span id="nImageName" class="muted">Sin imagen</span></div>
+  <div class="row end"><button id="nCancel" class="soft">Cancelar</button><button id="nSave" class="primary">Guardar</button></div>
+</dialog>
+<dialog id="profileBox"><h3>Nuevo perfil</h3>
+  <input id="pName" placeholder="Nombre del perfil" maxlength="24"><p class="muted" id="pInfo"></p>
+  <div class="row end"><button id="pCancel" class="soft">Cancelar</button><button id="pSave" class="primary">Guardar</button></div>
+</dialog>
+
+<audio id="music" src="menu.ogg" loop preload="auto"></audio>
+<div id="toast"></div>
+<script src="emotes-data.js"></script>
+<script src="viewer3d.js"></script>
+<script src="app.js"></script>
+</body></html>
